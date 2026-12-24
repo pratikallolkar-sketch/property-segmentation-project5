@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" class="card card-body mx-auto" style="max-width:360px">
+  <h3>{{ 'Register' if registering else 'Log in' }}</h3>
+  <input type="hidden" name="token" value="{{ g.token }}">
+  <input name="username" class="form-control mb-2" placeholder="Username" required>
+  <input name="password" type="password" class="form-control mb-2" placeholder="Password" required>
+  <button class="btn btn-primary">{{ 'Create account' if registering else 'Log in' }}</button>
+  <a class="mt-2" href="{{ url_for('login' if registering else 'register') }}">
+    {{ 'I already have an account' if registering else 'Create an account' }}</a>
+</form>
+{% endblock %}

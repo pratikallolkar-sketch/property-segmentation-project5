@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Your records by result</h3>
+<div style="max-width:600px"><canvas id="chart"></canvas></div>
+<h3 class="mt-4">Typical values in the training data</h3>
+<div class="table-responsive"><table class="table bg-white">
+  <tr><th>Result</th>{% for f in cfg.FIELDS %}<th>{{ f[1] }}</th>{% endfor %}</tr>
+  {% for name, p in profiles.items() %}
+  <tr><td>{{ name }}</td>{% for f in cfg.FIELDS %}<td>{{ '{:,.10g}'.format(p[f[0]]) }}</td>{% endfor %}</tr>
+  {% endfor %}
+</table></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+const counts = {{ counts|tojson }};
+new Chart(document.getElementById('chart'), {type:'bar',
+  data:{labels:Object.keys(counts), datasets:[{label:'Records', data:Object.values(counts)}]},
+  options:{scales:{y:{beginAtZero:true, ticks:{precision:0}}}}});
+</script>
+{% endblock %}

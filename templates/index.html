@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<form class="d-flex gap-2 mb-3">
+  <input name="q" value="{{ q }}" class="form-control" placeholder="Search by name">
+  <select name="result" class="form-select">
+    <option value="">All results</option>
+    {% for c in categories %}<option {% if c == chosen %}selected{% endif %}>{{ c }}</option>{% endfor %}
+  </select>
+  <button class="btn btn-primary">Search</button>
+</form>
+<div class="table-responsive"><table class="table bg-white">
+  <tr><th>Name</th>{% for f in cfg.FIELDS %}<th>{{ f[1] }}</th>{% endfor %}<th>Result</th><th>Actions</th></tr>
+  {% for r in records %}
+  <tr>
+    <td>{{ r.name }}</td>
+    {% for f in cfg.FIELDS %}<td>{{ '{:,.10g}'.format(r.data[f[0]]) }}</td>{% endfor %}
+    <td><span class="badge text-bg-primary">{{ r.result }}</span></td>
+    <td class="text-nowrap">
+      <a class="btn btn-sm btn-outline-primary" href="{{ url_for('save', rid=r.id) }}">Edit</a>
+      <form method="post" action="{{ url_for('delete', rid=r.id) }}" class="d-inline"
+            onsubmit="return confirm('Delete this record?')">
+        <input type="hidden" name="token" value="{{ g.token }}">
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="12">No records found. Use Add to create one.</td></tr>
+  {% endfor %}
+</table></div>
+{% endblock %}

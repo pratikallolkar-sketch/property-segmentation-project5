@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>{{ 'Edit record' if rid else 'Add record' }}</h3>
+<form method="post" class="row g-3">
+  <input type="hidden" name="token" value="{{ g.token }}">
+  <div class="col-12"><label class="form-label">Name</label>
+    <input name="name" class="form-control" value="{{ values.get('name', '') }}" required></div>
+  {% for column, label, low, high, tip in cfg.FIELDS %}
+  <div class="col-md-4"><label class="form-label">{{ label }}</label>
+    {% if column in cfg.OPTIONS %}
+    <select name="{{ column }}" class="form-select">
+      {% for text in cfg.OPTIONS[column] %}
+      <option value="{{ loop.index0 }}" {% if values.get(column, 0)|float == loop.index0 %}selected{% endif %}>{{ text }}</option>
+      {% endfor %}
+    </select>
+    {% else %}
+    <input name="{{ column }}" type="number" step="any" min="{{ low }}" max="{{ high }}"
+           class="form-control" value="{{ values.get(column, '') }}" required>
+    {% endif %}
+  </div>
+  {% endfor %}
+  <div class="col-12"><button class="btn btn-primary">Save and predict</button></div>
+</form>
+{% endblock %}
